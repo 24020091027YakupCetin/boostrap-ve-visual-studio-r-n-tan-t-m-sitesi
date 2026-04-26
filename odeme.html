@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Çetin Galeri | Ödeme Ekranı</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .container { max-width: 960px; }
+        .brand-text { color: #c5a059; font-weight: 800; letter-spacing: 1px; }
+    </style>
+</head>
+<body class="bg-body-tertiary">
+
+    <div class="container">
+        <main>
+            <div class="py-5 text-center">
+                <h2 class="text-uppercase brand-text">ÇETİN GALERİ</h2>
+                <h1 class="h4">Güvenli Ödeme Paneli</h1>
+                <p class="lead">Lütfen bilgilerinizi eksiksiz giriniz.</p>
+            </div>
+
+            <div class="row g-5">
+                <div class="col-md-5 col-lg-4 order-md-last">
+                    <h4 class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-warning">Seçili Araç</span>
+                        <span class="badge bg-warning text-dark rounded-pill">1</span>
+                    </h4>
+                    <ul class="list-group mb-3">
+                        <li class="list-group-item d-flex justify-content-between lh-sm">
+                            <div>
+                                <h6 class="my-0">Ödeme Özeti</h6>
+                                <small class="text-body-secondary">Güvenli Altyapı</small>
+                            </div>
+                            <span class="text-body-secondary">Aktif</span>
+                        </li>
+                    </ul>
+                    <a href="sayfa.html" class="btn btn-outline-secondary w-100 mb-2">← Vazgeç ve Geri Dön</a>
+                </div>
+
+                <div class="col-md-7 col-lg-8">
+                    <h4 class="mb-3">Fatura ve Kart Bilgileri</h4>
+                    <form class="needs-validation" novalidate>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="form-label">Adınız</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label">Soyadınız</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Kart Numarası</label>
+                                <input type="text" class="form-control" placeholder="xxxx xxxx xxxx xxxx" required>
+                            </div>
+                        </div>
+                        <hr class="my-4">
+                        <button class="w-100 btn btn-warning btn-lg fw-bold" type="submit">ÖDEMEYİ TAMAMLA</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+          'use strict'
+          const forms = document.querySelectorAll('.needs-validation')
+          Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+              if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+              } else {
+                  alert('Ödeme başarılı! Çetin Galeri keyifli sürüşler diler.');
+                  window.location.href = "sayfa.html"; // Ödeme bitince galeriye döner
+              }
+              form.classList.add('was-validated')
+            }, false)
+          })
+        })()
+    </script>
+</body>
+</html>
